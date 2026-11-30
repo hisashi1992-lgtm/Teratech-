@@ -1,2 +1,11 @@
-# Teratech-
-teratech official website
+# TeraTech website
+Responsive static implementation of [Website / Desktop / Home / 3D Vector Edition](https://www.figma.com/design/HZEBv1zBwl9SSbMp1zIuw0/Latest-Tera-tech-Website?node-id=98-33).
+
+## Run
+Open `index.html` in a browser, or serve this folder with `python3 -m http.server 8000` and open http://localhost:8000. No dependencies or build step. For GitHub Pages select the main branch and / (root) in Settings > Pages. Vercel can deploy this as a static site.
+
+## Design
+Eight homepage sections, desktop/mobile responsive grids, local Figma SVG vector artwork, isolated exported background artwork, glass number blocks, accessible navigation and modal controls. The AI core SVG is retained in assets for future use; the visible globe matches the current Figma preview. Inter is used when available locally, with Arial fallback.
+
+## Integration status
+Demo responses are illustrative, not live AI. Login, contact, careers, and legal actions explicitly indicate missing backend or content; no data is collected. Marketing metrics, testimonial, copyright year and copy are carried over from the supplied mockup and must be verified by the business before publishing. No deployment or live backend is configured here.
