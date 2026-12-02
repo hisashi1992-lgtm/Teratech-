@@ -42,9 +42,12 @@
       set(hero,'--scene-text-y',px(-24*p*strength));
     }
     if(earth){
-      const b=bounds.get(earth),p=ease((vh-relative(earth))/(vh+b.height));
-      set(earth,'--scene-bg-zoom',unit(1+.13*p*strength));
-      set(earth,'--scene-bg-y',px(32*p*strength));
+      const b=bounds.get(earth),p=clamp((vh-relative(earth))/(vh+b.height));
+      // Enter at normal size, zoom toward Earth as the section centers,
+      // then pull back on exit. Reverse scroll follows the same curve.
+      const pulse=ease(1-Math.abs(2*p-1));
+      set(earth,'--scene-bg-zoom',unit(1+.40*pulse*strength));
+      set(earth,'--scene-bg-y',px(18*pulse*strength));
     }
     for(const el of headings){
       const p=entry(el);

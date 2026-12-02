@@ -20,3 +20,6 @@ All card surfaces, mini-grid blocks, testimonial and large results/CTA panels ha
 
 ## Cinematic scroll effects
 Native scrolling drives hero artwork zoom (up to 28%) and slower artwork drift; section artwork has independent parallax. Headings and cards approach their natural Figma sizes as they enter the viewport. The globe has a separate entrance zoom, locked during pointer interaction; its GLB renderer and rotation are unchanged. Results and CTA backgrounds zoom behind stable text. Mobile motion amplitude is halved, and reduced-motion users see the original static layout. Scroll updates are coalesced into animation frames; no external animation library, scroll trapping or layout changes. Deployment and visual interaction still require browser verification.
+
+### Challenges Earth zoom
+The half-globe background in Customer Service Is No Longer Scalable uses a reversible scroll-driven zoom pulse, from 100% on entry to 140% at viewport center and back to 100% on exit (120% maximum on mobile). The artwork stays clipped to its original bounds; foreground card layout and all existing floating, tilt and GLB controls are unchanged. Reduced motion retains the original static artwork. Scroll curve checked numerically; browser visuals not independently verified.
