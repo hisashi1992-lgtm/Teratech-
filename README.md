@@ -7,5 +7,7 @@ Open `index.html` in a browser, or serve this folder with `python3 -m http.serve
 ## Design
 Eight homepage sections, desktop/mobile responsive grids, local Figma SVG vector artwork, isolated exported background artwork, glass number blocks, accessible navigation and modal controls. The AI core SVG is retained in assets for future use; the visible globe matches the current Figma preview. Inter is used when available locally, with Arial fallback.
 
+Desktop fidelity pass: frame 98:33 is the source of truth (1280 × 5404.79). Desktop section bounds, hero and section artwork coordinates, navigation, card geometry, CTA and six-column footer follow the Figma layout. Existing local artwork and modal behavior are retained. Browser screenshot comparison and exact asset equivalence have not been verified.
+
 ## Integration status
 Demo responses are illustrative, not live AI. Login, contact, careers, and legal actions explicitly indicate missing backend or content; no data is collected. Marketing metrics, testimonial, copyright year and copy are carried over from the supplied mockup and must be verified by the business before publishing. No deployment or live backend is configured here.
