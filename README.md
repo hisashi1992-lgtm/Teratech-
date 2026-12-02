@@ -23,3 +23,6 @@ Native scrolling drives hero artwork zoom (up to 28%) and slower artwork drift; 
 
 ### Challenges Earth zoom
 The half-globe background in Customer Service Is No Longer Scalable uses a reversible scroll-driven zoom pulse, from 100% on entry to 140% at viewport center and back to 100% on exit (120% maximum on mobile). The artwork stays clipped to its original bounds; foreground card layout and all existing floating, tilt and GLB controls are unchanged. Reduced motion retains the original static artwork. Scroll curve checked numerically; browser visuals not independently verified.
+
+## Proven Results scroll-controlled video
+Uses assets/results.mp4 (uploaded to main, 12,291,476 bytes) as a muted inline background. Native scroll maps to video.currentTime across the section's viewport passage, so downward scroll advances, upward scroll reverses and stopping holds the selected frame. Seeks are coalesced while the decoder is busy; video is loaded only near the section. Original results.png remains the poster and fallback for unsupported media, load errors or reduced motion. Foreground metrics and testimonial stay above the video. Video metadata and actual deployed browser scrubbing have not been verified; smoothness depends on encoding/keyframe interval and connection speed.

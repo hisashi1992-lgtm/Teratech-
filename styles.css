@@ -288,3 +288,24 @@ h2{letter-spacing:-.48px;line-height:38.4px}
     .cinematic-scroll .challenge-earth-art{height:480px;bottom:-32px}
   }
 }
+
+/* Scroll-scrub video is isolated behind the original results content. */
+.results-scroll-video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:center;z-index:-1;pointer-events:none;opacity:0;
+  transition:opacity .22s ease;
+}
+.results-panel.video-ready .results-scroll-video{opacity:1}
+.results-panel.video-ready::before{
+  background-image:none!important;
+  transform:none!important;
+  z-index:0;
+  background:linear-gradient(180deg,rgba(4,12,24,.30),rgba(4,12,24,.48));
+}
+.results-panel.video-ready>.heading,
+.results-panel.video-ready>.metrics,
+.results-panel.video-ready>.testimonial{position:relative;z-index:1}
+.results-panel.video-ready{background-image:none}
+@media(prefers-reduced-motion:reduce){
+  .results-scroll-video{display:none!important;transition:none}
+}
