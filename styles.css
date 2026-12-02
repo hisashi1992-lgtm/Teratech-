@@ -156,3 +156,67 @@ h2{letter-spacing:-.48px;line-height:38.4px}
 .globe-status{position:absolute;bottom:3px;left:0;right:0;text-align:center;pointer-events:none;font-size:10px;line-height:16px;color:rgba(255,255,255,.65);opacity:0}
 .globe-stage[data-state="fallback"] .globe-status,.globe-stage[data-state="loading"] .globe-status,.globe-stage.is-ready:hover .globe-status,.globe-stage:focus-within .globe-status{opacity:1}
 @media(min-width:1100px){.ai-content>.globe-stage{position:absolute;width:319px;max-width:39.74%;height:294px}}
+
+
+/* 3D floating surfaces: keep the Figma layout dimensions intact. */
+:is(.card,.mini-grid>div,.testimonial,.results-panel,.cta-panel){
+  --float-rgb:119,219,246;
+  --float-x:50%;--float-y:10%;--float-rx:0deg;--float-ry:0deg;
+  position:relative;isolation:isolate;
+  box-shadow:0 12px 24px -14px rgba(0,0,0,.92),
+    0 24px 48px -28px rgba(var(--float-rgb),.28),
+    inset 0 1px 0 rgba(255,255,255,.09),
+    inset 0 -2px 0 rgba(0,0,0,.25);
+}
+.challenge{--float-rgb:255,180,171}
+.mini-grid>div{--float-rgb:119,219,246}
+:is(.card,.mini-grid>div,.testimonial,.results-panel,.cta-panel)::after{
+  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+  border-radius:inherit;opacity:.65;
+  background:linear-gradient(142deg,rgba(var(--float-rgb),.09),transparent 36%,transparent 76%,rgba(var(--float-rgb),.025)),
+    radial-gradient(ellipse at var(--float-x) var(--float-y),rgba(var(--float-rgb),.12),transparent 56%);
+  box-shadow:inset 0 1px 0 rgba(var(--float-rgb),.16);
+  transition:opacity .35s ease;
+}
+@keyframes tera-card-float{
+  0%,100%{translate:0 0}
+  50%{translate:0 -4px}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :is(.card,.results-panel,.cta-panel){
+    animation:tera-card-float 6.5s ease-in-out infinite;
+    animation-delay:var(--float-delay,0s);
+    animation-play-state:paused;
+  }
+  .float-visible{animation-play-state:running}
+  :is(.card,.results-panel,.cta-panel):hover,
+  :is(.card,.results-panel,.cta-panel):focus-within{animation-play-state:paused}
+  :is(.card,.mini-grid>div,.testimonial,.results-panel,.cta-panel){
+    transition:transform .42s cubic-bezier(.2,.7,.25,1),
+      box-shadow .35s ease,border-color .35s ease;
+  }
+  .float-active{
+    transform:perspective(1050px) translateY(-6px)
+      rotateX(var(--float-rx)) rotateY(var(--float-ry));
+    z-index:5;
+    box-shadow:0 20px 38px -18px rgba(0,0,0,.94),
+      0 27px 55px -29px rgba(var(--float-rgb),.55),
+      inset 0 1px 0 rgba(var(--float-rgb),.30),
+      inset 0 -2px 0 rgba(0,0,0,.25);
+    transition:transform .12s ease-out,box-shadow .25s ease,border-color .25s ease;
+    animation-play-state:paused;
+  }
+  .float-active::after{opacity:1}
+  .float-active.card{border-color:rgba(var(--float-rgb),.42)}
+  .ai-card:has(.globe-stage:hover,.globe-stage.is-dragging,.globe-stage:focus-within){
+    animation-play-state:paused;
+    transform:none;
+    transition:box-shadow .35s ease,border-color .35s ease;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  :is(.card,.mini-grid>div,.testimonial,.results-panel,.cta-panel),
+  :is(.card,.mini-grid>div,.testimonial,.results-panel,.cta-panel)::after{
+    animation:none!important;transition:none!important;transform:none!important;translate:none!important;
+  }
+}
