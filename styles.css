@@ -159,7 +159,7 @@ h2{letter-spacing:-.48px;line-height:38.4px}
 
 
 /* 3D floating surfaces: keep the Figma layout dimensions intact. */
-:is(.card,.mini-grid>div,.testimonial,.results-panel,.cta-panel){
+:is(.card,.mini-grid>div,.cta-panel){
   --float-rgb:119,219,246;
   --float-x:50%;--float-y:10%;--float-rx:0deg;--float-ry:0deg;
   position:relative;isolation:isolate;
@@ -170,7 +170,7 @@ h2{letter-spacing:-.48px;line-height:38.4px}
 }
 .challenge{--float-rgb:255,180,171}
 .mini-grid>div{--float-rgb:119,219,246}
-:is(.card,.mini-grid>div,.testimonial,.results-panel,.cta-panel)::after{
+:is(.card,.mini-grid>div,.cta-panel)::after{
   content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
   border-radius:inherit;opacity:.65;
   background:linear-gradient(142deg,rgba(var(--float-rgb),.09),transparent 36%,transparent 76%,rgba(var(--float-rgb),.025)),
@@ -183,15 +183,15 @@ h2{letter-spacing:-.48px;line-height:38.4px}
   50%{translate:0 -4px}
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  :is(.card,.results-panel,.cta-panel){
+  :is(.card,.cta-panel){
     animation:tera-card-float 6.5s ease-in-out infinite;
     animation-delay:var(--float-delay,0s);
     animation-play-state:paused;
   }
   .float-visible{animation-play-state:running}
-  :is(.card,.results-panel,.cta-panel):hover,
-  :is(.card,.results-panel,.cta-panel):focus-within{animation-play-state:paused}
-  :is(.card,.mini-grid>div,.testimonial,.results-panel,.cta-panel){
+  :is(.card,.cta-panel):hover,
+  :is(.card,.cta-panel):focus-within{animation-play-state:paused}
+  :is(.card,.mini-grid>div,.cta-panel){
     transition:transform .42s cubic-bezier(.2,.7,.25,1),
       box-shadow .35s ease,border-color .35s ease;
   }
@@ -215,8 +215,8 @@ h2{letter-spacing:-.48px;line-height:38.4px}
   }
 }
 @media (prefers-reduced-motion:reduce){
-  :is(.card,.mini-grid>div,.testimonial,.results-panel,.cta-panel),
-  :is(.card,.mini-grid>div,.testimonial,.results-panel,.cta-panel)::after{
+  :is(.card,.mini-grid>div,.cta-panel),
+  :is(.card,.mini-grid>div,.cta-panel)::after{
     animation:none!important;transition:none!important;transform:none!important;translate:none!important;
   }
 }
@@ -250,14 +250,13 @@ h2{letter-spacing:-.48px;line-height:38.4px}
     scale:var(--scene-globe-zoom,1);
     transform-origin:center center;
   }
-  .cinematic-scroll :is(.results-panel,.cta-panel){background-image:none}
-  .cinematic-scroll :is(.results-panel,.cta-panel)::before{
+  .cinematic-scroll .cta-panel{background-image:none}
+  .cinematic-scroll .cta-panel::before{
     content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
     background-position:center;background-size:cover;background-repeat:no-repeat;
     transform:translate3d(0,var(--scene-panel-y,0px),0) scale(var(--scene-panel-zoom,1));
     transform-origin:center center;
   }
-  .cinematic-scroll .results-panel::before{background-image:url("assets/results.png")}
   .cinematic-scroll .cta-panel::before{background-image:url("assets/cta.png")}
   .cinematic-scroll :is(.challenge,.feature,.capability,.service):focus-within{
     scale:1;opacity:1;
@@ -293,12 +292,10 @@ h2{letter-spacing:-.48px;line-height:38.4px}
 .results-scroll-video{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   object-position:center;z-index:-1;pointer-events:none;opacity:0;
-  transition:opacity .22s ease;
 }
 .results-panel.video-ready .results-scroll-video{opacity:1}
 .results-panel.video-ready::before{
-  background-image:none!important;
-  transform:none!important;
+  content:"";position:absolute;inset:0;pointer-events:none;
   z-index:0;
   background:linear-gradient(180deg,rgba(4,12,24,.30),rgba(4,12,24,.48));
 }
@@ -308,4 +305,9 @@ h2{letter-spacing:-.48px;line-height:38.4px}
 .results-panel.video-ready{background-image:none}
 @media(prefers-reduced-motion:reduce){
   .results-scroll-video{display:none!important;transition:none}
+}
+
+/* Proven Results: video is the only moving layer. */
+#results .results-panel,#results .testimonial,#results .heading,#results .metrics{
+  animation:none;transform:none;translate:none;scale:none;transition:none;
 }

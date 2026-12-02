@@ -7,7 +7,7 @@
   const globe=main.querySelector('.globe-stage');
   const headings=[...main.querySelectorAll('.section:not(.hero)>.heading')];
   const cards=[...main.querySelectorAll('.challenge,.feature,.capability,.service,.steps>li')];
-  const panels=[...main.querySelectorAll('.results-panel,.cta-panel')];
+  const panels=[...main.querySelectorAll('.cta-panel')];
   const elements=[...new Set([hero,earth,globe,...headings,...cards,...panels].filter(Boolean))];
   const clamp=n=>Math.max(0,Math.min(1,n));
   const ease=n=>{const t=clamp(n);return t*t*(3-2*t);};
