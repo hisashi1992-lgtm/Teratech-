@@ -220,3 +220,46 @@ h2{letter-spacing:-.48px;line-height:38.4px}
     animation:none!important;transition:none!important;transform:none!important;translate:none!important;
   }
 }
+
+
+/* Cinematic scroll depth. Independent from card hover transform/float and GLB rotation. */
+@media (prefers-reduced-motion:no-preference){
+  html.cinematic-scroll body{overflow-x:clip}
+  .cinematic-scroll .hero::before,.cinematic-scroll .challenges::before{
+    transform:translate3d(-50%,var(--scene-bg-y,0px),0) scale(var(--scene-bg-zoom,1));
+    transform-origin:50% 42%;pointer-events:none;
+  }
+  .cinematic-scroll .hero-content{
+    translate:0 var(--scene-text-y,0px);
+  }
+  .cinematic-scroll .section:not(.hero)>.heading{
+    translate:0 var(--scene-entry-y,0px);
+    opacity:var(--scene-entry-alpha,1);
+  }
+  /* Individual scale composes with the existing floating translate and hover transform. */
+  .cinematic-scroll :is(.challenge,.feature,.capability,.service){
+    scale:var(--scene-card-zoom,1);
+    transform-origin:center bottom;
+    opacity:var(--scene-card-alpha,1);
+  }
+  .cinematic-scroll .steps>li{
+    scale:var(--scene-card-zoom,1);
+    transform-origin:center bottom;
+  }
+  .cinematic-scroll .globe-stage{
+    scale:var(--scene-globe-zoom,1);
+    transform-origin:center center;
+  }
+  .cinematic-scroll :is(.results-panel,.cta-panel){background-image:none}
+  .cinematic-scroll :is(.results-panel,.cta-panel)::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background-position:center;background-size:cover;background-repeat:no-repeat;
+    transform:translate3d(0,var(--scene-panel-y,0px),0) scale(var(--scene-panel-zoom,1));
+    transform-origin:center center;
+  }
+  .cinematic-scroll .results-panel::before{background-image:url("assets/results.png")}
+  .cinematic-scroll .cta-panel::before{background-image:url("assets/cta.png")}
+  .cinematic-scroll :is(.challenge,.feature,.capability,.service):focus-within{
+    scale:1;opacity:1;
+  }
+}
