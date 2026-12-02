@@ -18,5 +18,66 @@ document.querySelectorAll("[data-dialog]").forEach(b=>b.addEventListener("click"
 dialog.querySelector(".close-dialog").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
 
-// Lazy-load the viewer only near the globe. Retain the PNG if WebGL, CDN or GLB fails.
-(()=>{const stage=document.querySelector('[data-globe-stage]');const viewer=document.getElementById('neon-globe');if(!stage||!viewer)return;const motion=matchMedia('(prefers-reduced-motion: reduce)');let started=false;const sync=()=>{viewer.toggleAttribute('auto-rotate',!motion.matches);};sync();motion.addEventListener?.('change',sync);viewer.addEventListener('load',()=>stage.classList.add('is-ready'));viewer.addEventListener('error',()=>stage.classList.remove('is-ready'));async function start(){if(started)return;started=true;try{const response=await fetch(viewer.dataset.src,{method:'HEAD'});if(!response.ok)return;await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.2.0/dist/model-viewer.min.js');viewer.setAttribute('src',viewer.dataset.src);}catch{stage.classList.remove('is-ready');}}if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();start();}},{rootMargin:'200px'});observer.observe(stage);}else start();})();
+// 3D globe: load once near viewport, and provide explicit captured mouse-drag orbit.
+(()=>{
+  const stage=document.querySelector('[data-globe-stage]');
+  const viewer=document.getElementById('neon-globe');
+  if(!stage||!viewer)return;
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let started=false,ready=false,drag=null,resumeTimer=0;
+  const sync=()=>{viewer.toggleAttribute('auto-rotate',!motion.matches&&!drag);};
+  const pause=()=>{clearTimeout(resumeTimer);viewer.removeAttribute('auto-rotate');};
+  const resume=()=>{clearTimeout(resumeTimer);if(!motion.matches)resumeTimer=setTimeout(sync,2500);};
+  sync();
+  motion.addEventListener?.('change',()=>{clearTimeout(resumeTimer);sync();});
+  viewer.addEventListener('load',()=>{ready=true;stage.classList.add('is-ready');stage.dataset.state='ready';});
+  viewer.addEventListener('error',()=>{ready=false;stage.classList.remove('is-ready');stage.dataset.state='fallback';});
+  // Capture desktop mouse input at the outer stage, before shadow-DOM handlers.
+  // Native model-viewer controls remain available for touch and keyboard.
+  stage.addEventListener('pointerdown',event=>{
+    if(!ready||event.pointerType!=='mouse'||event.button!==0||drag)return;
+    const orbit=viewer.getCameraOrbit();
+    if(!Number.isFinite(orbit.theta)||!Number.isFinite(orbit.phi)||!Number.isFinite(orbit.radius))return;
+    event.preventDefault();event.stopImmediatePropagation();
+    pause();
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY,theta:orbit.theta,phi:orbit.phi,radius:orbit.radius};
+    stage.setPointerCapture(event.pointerId);
+    stage.classList.add('is-dragging');
+  },true);
+  stage.addEventListener('pointermove',event=>{
+    if(!drag||event.pointerId!==drag.id)return;
+    event.preventDefault();event.stopImmediatePropagation();
+    const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+    const radiansPerPixel=2*Math.PI/Math.max(stage.clientWidth,220);
+    const theta=drag.theta-dx*radiansPerPixel;
+    const phi=Math.max(0.01,Math.min(Math.PI-0.01,drag.phi-dy*radiansPerPixel));
+    viewer.cameraOrbit=theta+'rad '+phi+'rad '+drag.radius+'m';
+    viewer.jumpCameraToGoal();
+  },true);
+  const end=event=>{
+    if(!drag||event.pointerId!==drag.id)return;
+    const id=drag.id;drag=null;
+    stage.classList.remove('is-dragging');
+    if(stage.hasPointerCapture(id))stage.releasePointerCapture(id);
+    resume();
+  };
+  stage.addEventListener('pointerup',end,true);
+  stage.addEventListener('pointercancel',end,true);
+  stage.addEventListener('lostpointercapture',end,true);
+  stage.addEventListener('dragstart',event=>event.preventDefault());
+  async function start(){
+    if(started)return;started=true;stage.dataset.state='loading';
+    try{
+      try{await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.2.0/dist/model-viewer.min.js');}
+      catch{if(!customElements.get('model-viewer'))await import('https://unpkg.com/@google/model-viewer@4.2.0/dist/model-viewer.min.js');}
+      await customElements.whenDefined('model-viewer');
+      viewer.setAttribute('src',viewer.dataset.src);
+    }catch{stage.dataset.state='fallback';stage.classList.remove('is-ready');}
+  }
+  if('IntersectionObserver'in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)){observer.disconnect();start();}
+    },{rootMargin:'300px'});
+    observer.observe(stage);
+  }else start();
+})();
