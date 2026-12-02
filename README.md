@@ -11,3 +11,6 @@ Desktop fidelity pass: frame 98:33 is the source of truth (1280 × 5404.79). Des
 
 ## Integration status
 Demo responses are illustrative, not live AI. Login, contact, careers, and legal actions explicitly indicate missing backend or content; no data is collected. Marketing metrics, testimonial, copyright year and copy are carried over from the supplied mockup and must be verified by the business before publishing. No deployment or live backend is configured here.
+
+## Live 3D globe
+Place the supplied `neon-orbit-globe.glb` at `assets/neon-orbit-globe.glb`. The AI Solution globe uses model-viewer 4.2.0 via a pinned CDN, automatically rotates at 12 degrees per second, and respects reduced motion. The original PNG is shown if the GLB or viewer cannot load. The binary asset must be uploaded separately; the integration commit does not contain it.
