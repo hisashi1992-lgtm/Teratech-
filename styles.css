@@ -143,17 +143,16 @@ h2{letter-spacing:-.48px;line-height:38.4px}
  .button{white-space:normal}
 }
 
-/* Live GLB globe: preserve the original Figma image 4 slot. */
-.globe-stage{position:relative;aspect-ratio:319/294;overflow:hidden;isolation:isolate;display:block;pointer-events:none;z-index:2}
-.globe-stage .globe-poster,.globe-stage model-viewer{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain}
-.globe-stage model-viewer{opacity:0;background:transparent;--poster-color:transparent;transition:opacity .25s ease}
-.globe-stage.is-ready model-viewer{opacity:1;pointer-events:auto;cursor:grab}
-.globe-stage.is-ready model-viewer:active{cursor:grabbing}
-.globe-stage.is-ready{pointer-events:auto;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.globe-stage.is-dragging,.globe-stage.is-dragging model-viewer{cursor:grabbing}
-.globe-stage model-viewer{display:block;touch-action:pan-y}
-.globe-stage:focus-within{outline:1px solid rgba(119,219,246,.6);outline-offset:2px}
+
+/* Local GLB canvas in the existing Figma image 4 slot. */
+.globe-stage{position:relative;aspect-ratio:319/294;overflow:hidden;isolation:isolate;display:block;z-index:2;user-select:none;-webkit-user-select:none}
+.globe-stage .globe-poster,.globe-stage canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain}
 .globe-stage .globe-poster{pointer-events:none}
+.globe-stage canvas{display:block;opacity:0;pointer-events:none;touch-action:pan-y;outline-offset:-2px}
+.globe-stage.is-ready canvas{opacity:1;pointer-events:auto;cursor:grab}
 .globe-stage.is-ready .globe-poster{visibility:hidden}
-@media(min-width:1100px){.globe-stage{position:absolute}}
-@media(prefers-reduced-motion:reduce){.globe-stage model-viewer{transition:none}}
+.globe-stage.is-dragging canvas{cursor:grabbing}
+.globe-stage canvas:focus-visible{outline:1px solid #77dbf6}
+.globe-status{position:absolute;bottom:3px;left:0;right:0;text-align:center;pointer-events:none;font-size:10px;line-height:16px;color:rgba(255,255,255,.65);opacity:0}
+.globe-stage[data-state="fallback"] .globe-status,.globe-stage[data-state="loading"] .globe-status,.globe-stage.is-ready:hover .globe-status,.globe-stage:focus-within .globe-status{opacity:1}
+@media(min-width:1100px){.ai-content>.globe-stage{position:absolute;width:319px;max-width:39.74%;height:294px}}
